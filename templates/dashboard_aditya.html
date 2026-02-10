@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard Aditya</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style_aditya.css') }}">
+</head>
+<body>
+
+
+<div class="navbar">
+
+    <b>IoT Kipas - Aditya</b>
+
+    <div>
+        <a href="/dashboard">Dashboard</a>
+        <a href="/history">History</a>
+        <a href="/logout">Logout</a>
+    </div>
+
+</div>
+
+
+<div class="container">
+
+<h2>Dashboard Monitoring</h2>
+
+
+<!-- CARD -->
+<div class="card-box">
+
+<div class="card">
+    <h3>Suhu</h3>
+    <h2>
+    {% if data %}
+        {{ data[0][1] }} °C
+    {% else %}
+        0 °C
+    {% endif %}
+    </h2>
+</div>
+
+
+<div class="card">
+    <h3>Kelembapan</h3>
+    <h2>
+    {% if data %}
+        {{ data[0][2] }} %
+    {% else %}
+        0 %
+    {% endif %}
+    </h2>
+</div>
+
+
+<div class="card">
+    <h3>Mode</h3>
+    <h2>
+    {% if setting %}
+        {{ setting[1] }}
+    {% else %}
+        auto
+    {% endif %}
+    </h2>
+</div>
+
+
+<div class="card">
+    <h3>Batas</h3>
+    <h2>
+    {% if setting %}
+        {{ setting[2] }} °C
+    {% else %}
+        30 °C
+    {% endif %}
+    </h2>
+</div>
+
+</div>
+
+
+<!-- ADMIN -->
+
+{% if role == "admin" %}
+
+<div class="form-box">
+
+<h3>Pengaturan</h3>
+
+<form method="POST" action="/update">
+
+    <label>Mode</label>
+    <select name="mode">
+        <option value="auto">Auto</option>
+        <option value="manual">Manual</option>
+    </select>
+
+    <label>Batas Suhu</label>
+    <input type="number" name="batas" value="30">
+
+    <button>Simpan</button>
+
+</form>
+
+</div>
+
+{% endif %}
+
+
+<!-- TABLE -->
+
+<h3>Data Terakhir</h3>
+
+<table>
+
+<tr>
+    <th>No</th>
+    <th>Suhu</th>
+    <th>Kelembapan</th>
+    <th>Waktu</th>
+</tr>
+
+{% for d in data %}
+
+<tr>
+    <td>{{ loop.index }}</td>
+    <td>{{ d[1] }}</td>
+    <td>{{ d[2] }}</td>
+    <td>{{ d[3] }}</td>
+</tr>
+
+{% endfor %}
+
+</table>
+
+
+</div>
+
+</body>
+</html>

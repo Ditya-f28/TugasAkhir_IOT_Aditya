@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>History Aditya</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style_aditya.css') }}">
+</head>
+<body>
+
+
+<div class="navbar">
+
+    <b>IoT Kipas - Aditya</b>
+
+    <div>
+        <a href="/dashboard">Dashboard</a>
+        <a href="/history">History</a>
+        <a href="/logout">Logout</a>
+    </div>
+
+</div>
+
+
+<div class="container">
+
+<h2>Riwayat Sensor</h2>
+
+
+<table>
+
+<tr>
+    <th>No</th>
+    <th>Suhu</th>
+    <th>Kelembapan</th>
+    <th>Waktu</th>
+</tr>
+
+{% for d in data %}
+
+<tr>
+    <td>{{ loop.index }}</td>
+    <td>{{ d[1] }}</td>
+    <td>{{ d[2] }}</td>
+    <td>{{ d[3] }}</td>
+</tr>
+
+{% endfor %}
+
+</table>
+
+</div>
+
+</body>
+</html>
